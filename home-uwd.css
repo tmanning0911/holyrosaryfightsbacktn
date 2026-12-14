@@ -3363,6 +3363,53 @@ body.lightbox-open {
   color: var(--gold-ink);
 }
 
+.cite-line {
+  max-width: var(--shell);
+  width: min(100% - 2rem, var(--shell));
+  margin: 0.85rem auto 0;
+  padding: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(10, 42, 56, 0.78);
+}
+.cite-line a {
+  color: var(--bay);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cite-line a:hover {
+  color: var(--gold-ink);
+}
+.legacy-foot .cite-line {
+  width: auto;
+  max-width: none;
+  margin-top: 0.65rem;
+}
+.action-bottom .cite-line {
+  width: auto;
+  max-width: none;
+  margin: 0.65rem 0 0.85rem;
+  font-size: 0.86rem;
+}
+.story-block a {
+  color: var(--bay);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.story-block a:hover {
+  color: var(--gold-ink);
+}
+.partner-record h3 a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.partner-record h3 a:hover {
+  color: var(--bay);
+}
+
 .partner-list {
   list-style: none;
   width: var(--shell);
