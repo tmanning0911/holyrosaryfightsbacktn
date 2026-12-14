@@ -7,7 +7,7 @@ const path = require("path");
 const ROOT = path.join(__dirname, "../..");
 const MAX_CHARS = 3200;
 const DEFAULT_MODEL = "eleven_v3";
-const DEFAULT_VOICE = "EXAVITQu4vr4xnSDxMaL"; // Sarah — mature, reassuring, confident
+const DEFAULT_VOICE = "EXAVITQu4vr4xnSDxMaL"; // Sarah
 const DEFAULT_VOICE_NAME = "Sarah";
 const OUTPUT_FORMAT = "mp3_44100_128";
 

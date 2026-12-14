@@ -1,5 +1,5 @@
 /* Petition + letter */
-const SITE = "https://holyrosaryfightsbacktn.com";
+const SITE = "";
 const PETITION_URL = "https://c.org/2LMccZY9dk";
 const PETITION_COUNT_URL = "/api/petition-count";
 const CAMPAIGN_URL = "/data/campaign.json";

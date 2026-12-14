@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Press releases · Rams Fight Back (local)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; font-family: Montserrat, system-ui, sans-serif; background: #fffcf4; color: #151210; padding: 2rem 1.25rem; }
+    main { max-width: 40rem; margin: 0 auto; }
+    h1 { color: #002269; font-size: 1.5rem; text-transform: uppercase; font-style: italic; }
+    .gate { background: #6e1616; color: #fff; border: 3px solid #ffc72a; border-radius: 10px; padding: 1rem; margin: 1rem 0; font-weight: 800; font-size: 0.85rem; }
+    .gate strong { color: #ffc72a; text-transform: uppercase; letter-spacing: 0.08em; }
+    p { font-weight: 600; line-height: 1.5; }
+    a { color: #002269; font-weight: 800; }
+    h2 { margin: 2rem 0 0.5rem; color: #002269; font-size: 0.82rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
+    .card { display: block; margin-top: 1rem; padding: 1rem 1.1rem; background: #fff; border-top: 4px solid #ffc72a; border-radius: 12px; text-decoration: none; color: inherit; }
+    .card strong { display: block; text-transform: uppercase; letter-spacing: 0.06em; }
+    .card span { display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.85; }
+    .card-tag { font-size: 0.68rem !important; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: #002269; opacity: 1 !important; }
+    .release-row { display: grid; gap: 0.65rem; }
+    @media (min-width: 560px) {
+      .release-row { grid-template-columns: 1fr auto; align-items: stretch; }
+      .release-row .card-secondary { margin-top: 1rem; min-width: 7.5rem; text-align: center; }
+    }
+    .card-secondary { border-top-color: #002269; }
+    .status { display: inline-block; margin-top: 0.65rem; padding: 0.3rem 0.5rem; border-radius: 6px; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; }
+    .status-draft { background: rgba(110, 22, 22, 0.12); color: #6e1616; }
+    .status-issued { background: rgba(0, 34, 105, 0.1); color: #002269; }
+    .empty { margin-top: 1rem; font-size: 0.9rem; font-weight: 600; color: #5a5348; }
+    .tools { margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid rgba(0, 34, 105, 0.1); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Press releases</h1>
+    <p class="gate" style="background:#002269;border-color:#ffc72a"><strong>Local preview only</strong> Not on the live site yet. Below is the official release issued to Memphis media.</p>
+    <p>Excluded from Netlify deploy via <code>.netlifyignore</code>. Preview at <code>http://127.0.0.1:5173/press/</code></p>
+
+    <h2>Press releases</h2>
+    <div id="pressReleases" aria-live="polite">
+      <p class="empty">Loading releases…</p>
+    </div>
+
+    <div class="tools">
+    <h2>Tools &amp; assets</h2>
+    <a class="card" href="rams-fight-back-signature.html">
+      <strong>Org signature</strong>
+      <span>We Are Rams! block — PNG + Gmail HTML for hello@</span>
+    </a>
+    <a class="card" href="memphis-media-pitch-list.txt">
+      <strong>Memphis media pitch list</strong>
+      <span>Outlets, emails, tiers, and suggested send order</span>
+    </a>
+    <a class="card" href="rams-fight-back-press-release-20000-signatures-pitch-notes.txt">
+      <strong>Pitch notes</strong>
+      <span>Facts, source links, prior coverage — paste into pitch email, not the release</span>
+    </a>
+    </div>
+    <p style="margin-top:1.5rem"><a href="../index.html">← Site preview</a></p>
+  </main>
+  <script src="releases.js" defer></script>
+</body>
+</html>

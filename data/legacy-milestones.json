@@ -1,0 +1,35 @@
+{
+  "defaultId": "principal",
+  "milestones": [
+    {
+      "id": "principal",
+      "tag": "Since 2003",
+      "title": "Named principal in 2003",
+      "body": "Twenty-three years in the job. He did not come from outside — he had already walked these halls as a student."
+    },
+    {
+      "id": "roots",
+      "tag": "Roots",
+      "title": "Raised in this parish",
+      "body": "Holy Rosary, first through eighth grade. Christian Brothers, class of 1986. He returned as youth director, then director of religious education, then teacher. Master's from Memphis Theological Seminary. Leadership Academy through the diocese."
+    },
+    {
+      "id": "school-today",
+      "tag": "The school today",
+      "title": "About 450 students, PK through eighth",
+      "body": "Families from East Memphis and across West Tennessee. A parish school on Park Avenue since 1954."
+    },
+    {
+      "id": "programs",
+      "tag": "Programs",
+      "title": "What the school runs",
+      "body": "Twelve sports. Spanish, French, and Latin. Extended day and summer programs. The Learning Center and the ANGEL Program for students who need extra support."
+    },
+    {
+      "id": "how-he-led",
+      "tag": "How he led",
+      "title": "Letters home, every week",
+      "body": "He wrote to parents each week. He helped start middle school youth ministry. When something new was proposed, he asked whether it served all of God's children and followed the example of Jesus Christ."
+    }
+  ]
+}

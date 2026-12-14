@@ -1,22 +1,12 @@
-# Holy Rosary Fights Back — Tennessee
+# Norwalk Fight
 
-Live: **https://holyrosaryfightsbacktn.com**
-
-Independent site for families and alumni. Not the parish office.
-
-## Hosting
-
-Live on Netlify (DNS + site). Domain was registered through Netlify.
-
-- Production: https://holyrosaryfightsbacktn.com
-- Netlify subdomain: https://holyrosaryfightsbacktn.netlify.app
-- Dashboard: https://app.netlify.com/projects/holyrosaryfightsbacktn
-
-Redeploy from this folder:
+Local site for the campaign to restore Principal Darren Mullis at Holy Rosary Catholic School in Memphis.
 
 ```bash
-npx netlify-cli@17 deploy --prod --dir . --site bbfc1fd9-c17a-4b7f-bdbe-813869b9be85
+python3 serve.py
 ```
+
+Open http://127.0.0.1:5173/
 
 ## Petition names on every phone
 

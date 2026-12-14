@@ -1,6 +1,6 @@
 /* Local-only homepage behavior — do not deploy without asking */
 (function () {
-  const PETITION = "https://c.org/2LMccZY9dk";
+  const PETITION = "https://c.org/FbygvSCTF2";
   const topbar = document.getElementById("topbar");
   const menuToggle = document.getElementById("menuToggle");
   const searchJump = document.getElementById("searchJump");
@@ -8,29 +8,36 @@
   const searchHits = document.getElementById("searchHits");
 
   const RESOURCES = [
-    { q: "petition sign change.org restore 25000", label: "Sign the petition on Change.org", href: PETITION },
-    { q: "mobilize protest gather 25k call", label: "Join the call to mobilize", href: "#top" },
-    { q: "call phone pastor clark", label: "Call Fr. James Clark (pastor)", href: "tel:+19017676949" },
-    { q: "call bishop talley", label: "Call Bishop David Talley", href: "tel:+19013731200" },
-    { q: "call chris fay catholic schools superintendent", label: "Call Dr. Chris Fay (superintendent)", href: "tel:+19013731221" },
-    { q: "darren mullis milestones legacy principal built", label: "His milestones — what he built", href: "#legacy" },
-    { q: "story timeline what happened letter", label: "What is known (timeline)", href: "#story" },
-    { q: "print one pager flyer", label: "Print the one-pager", href: "one-pager.html" },
-    { q: "protest photos gallery aug 21 demonstration", label: "Aug. 21 protest photos", href: "gallery.html" },
+    { q: "petition sign change.org 4 million mayor smyth", label: "Sign the petition on Change.org", href: PETITION },
+    { q: "decision makers mayor council board of estimate", label: "Decision makers", href: "#phones" },
+    { q: "call mayor barbara smyth", label: "Call Mayor Barbara Smyth", href: "tel:+12038547707" },
+    { q: "common council city clerk", label: "Norwalk Common Council", href: "https://hub.norwalkct.gov/meetingboard/citycouncil" },
+    { q: "survey numbers students mental health", label: "What students reported", href: "#legacy" },
+    { q: "eight asks fund cabinet forum", label: "The eight asks", href: "#asks" },
+    { q: "story timeline cabinet gap analysis", label: "What happened", href: "#story" },
+    { q: "print one pager flyer", label: "Print the flyer", href: "one-pager.html" },
+    { q: "partners mid-fairfield human services council", label: "Who already serves students", href: "#partners" },
+    { q: "norwalk harbor beach sono calf pasture photos place", label: "Norwalk", href: "#place" },
   ];
 
   if (menuToggle && topbar) {
-    menuToggle.addEventListener("click", () => {
-      const open = topbar.classList.toggle("open");
+    const setMenuOpen = (open) => {
+      topbar.classList.toggle("open", open);
       menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       document.body.classList.toggle("nav-open", open);
+    };
+    menuToggle.addEventListener("click", () => {
+      setMenuOpen(!topbar.classList.contains("open"));
     });
     topbar.querySelectorAll(".nav-left a").forEach((a) => {
-      a.addEventListener("click", () => {
-        topbar.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        document.body.classList.remove("nav-open");
-      });
+      a.addEventListener("click", () => setMenuOpen(false));
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && topbar.classList.contains("open")) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
     });
   }
 
@@ -75,7 +82,7 @@
     const sharePulse = document.getElementById("sharePulse");
     if (!numberEl || !box) return;
 
-    const GOAL_DEFAULT = 25000;
+    const GOAL_DEFAULT = 0;
     const POLL_MS = 60000;
 
     function fmt(n) {
@@ -95,11 +102,11 @@
         parts.push(`${fmt(weekly)} this week`);
       }
       if (!parts.length && total != null && !Number.isNaN(Number(total))) {
-        parts.push(`${fmt(total)} Rams so far`);
+        parts.push(`${fmt(total)} signed`);
       }
       sharePulse.textContent = parts.length
-        ? `${parts.join(" · ")} — keep sharing`
-        : "Every share brings another Ram";
+        ? parts.join(" · ")
+        : "Live from Change.org";
     }
 
     function render(data) {
@@ -110,19 +117,24 @@
         box.classList.add("is-error");
         numberEl.textContent = "See Change.org";
         if (updatedEl) updatedEl.textContent = "Count unavailable right now";
-        if (ctaEl) ctaEl.textContent = "Sign as a Ram";
+        if (ctaEl) ctaEl.textContent = "Sign the petition";
         return;
       }
       box.classList.remove("is-error");
       numberEl.textContent = fmt(total);
-      if (ctaEl) ctaEl.textContent = `Join ${fmt(total)} Rams`;
-      const pct = Math.max(0, Math.min(100, (Number(total) / goal) * 100));
-      if (meterEl) meterEl.style.width = pct.toFixed(1) + "%";
+      if (ctaEl) ctaEl.textContent = "Sign the petition";
+      const statedGoal = Number(goal);
+      const hasGoal = statedGoal > 0 && statedGoal !== 25000;
+      if (meterEl) {
+        meterEl.style.width = hasGoal
+          ? Math.max(0, Math.min(100, (Number(total) / statedGoal) * 100)).toFixed(1) + "%"
+          : "0%";
+      }
       if (goalEl) {
-        const left = Math.max(0, goal - Number(total));
         const daily = data?.daily;
-        const base =
-          left > 0 ? `${fmt(left)} to go · goal ${fmt(goal)}` : `Goal reached · ${fmt(goal)}`;
+        const base = hasGoal
+          ? `${fmt(Math.max(0, statedGoal - Number(total)))} to go · goal ${fmt(statedGoal)}`
+          : "Asking the City for $4 million";
         goalEl.textContent =
           daily != null && !Number.isNaN(Number(daily))
             ? `${base} · ${fmt(daily)} today`
@@ -158,7 +170,7 @@
   })();
 
   const THANKS =
-    "You’re on the list. When we hit 25,000 signatures, we’ll reach out to plan the gathering within 30 days. Opening the petition now — sign if you haven’t.";
+    "You’re on the list. We’ll write when there is news on the fund, the forum, or the 90-day plan. Opening the petition now — sign if you haven’t.";
 
   function encodeForm(form) {
     return new URLSearchParams(new FormData(form)).toString();
@@ -301,11 +313,4 @@
     });
   })();
 
-  const localBar = document.getElementById("localPreviewBar");
-  const host = location.hostname;
-  const isLocal = host === "127.0.0.1" || host === "localhost";
-  if (localBar && isLocal) {
-    localBar.hidden = false;
-    localBar.classList.add("is-visible");
-  }
 })();

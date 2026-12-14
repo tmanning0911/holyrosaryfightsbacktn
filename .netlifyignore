@@ -1,2 +1,10 @@
 # Local-only drafts — never deploy to production
 press/
+
+# Holy Rosary pages stay off the Norwalk domain
+clark.html
+press-release.html
+email-previews/
+releases/
+CLARK-ARCHIVE.md
+RESEARCH.md

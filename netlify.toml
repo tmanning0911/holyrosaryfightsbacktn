@@ -5,7 +5,7 @@
 
 [functions]
   node_bundler = "esbuild"
-  included_files = ["netlify/lib/**", "email-previews/welcome.html", "email-previews/press-release-media-pitch.html"]
+  included_files = ["netlify/lib/**"]
   external_node_modules = ["@netlify/blobs"]
 
 [functions."tts"]
@@ -13,12 +13,6 @@
 
 [functions."petition-refresh"]
   schedule = "*/15 * * * *"
-
-[[redirects]]
-  from = "https://www.holyrosaryfightsbacktn.com/*"
-  to = "https://holyrosaryfightsbacktn.com/:splat"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/api/petition-count"
@@ -46,35 +40,14 @@
   status = 200
 
 [[redirects]]
-  from = "/pastor"
-  to = "/clark.html"
-  status = 200
-
-[[redirects]]
-  from = "/pastor/"
-  to = "/clark.html"
-  status = 200
-
-[[redirects]]
-  from = "/clark"
-  to = "/clark.html"
+  from = "https://www.norwalktakesaction.org/*"
+  to = "https://norwalktakesaction.org/:splat"
   status = 301
-
-[[redirects]]
-  from = "/ramsfightback"
-  to = "https://c.org/2LMccZY9dk"
-  status = 302
-  force = true
-
-[[redirects]]
-  from = "/ramsfightback/"
-  to = "https://c.org/2LMccZY9dk"
-  status = 302
   force = true
 
 [[redirects]]
   from = "/sign"
-  to = "https://c.org/2LMccZY9dk"
+  to = "https://c.org/FbygvSCTF2"
   status = 302
   force = true
 
@@ -82,9 +55,13 @@
   for = "/*"
   [headers.values]
     X-Frame-Options = "DENY"
-    Referrer-Policy = "strict-origin-when-cross-origin"
+    Referrer-Policy = "no-referrer"
     X-Content-Type-Options = "nosniff"
-    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    X-DNS-Prefetch-Control = "off"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    Cross-Origin-Resource-Policy = "same-origin"
+    Permissions-Policy = "accelerometer=(), camera=(), geolocation=(), gyroscope=(), interest-cohort=(), magnetometer=(), microphone=(), payment=(), usb=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
     Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
