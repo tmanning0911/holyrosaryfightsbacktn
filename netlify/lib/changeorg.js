@@ -2,9 +2,11 @@
  * Change.org petition feed — pulled on the server, held ~15 minutes
  * via Netlify durable CDN cache (+ optional Blobs when credentials exist).
  */
+// Public share link. Scrape uses the long /p/ page for signature counts.
+const PETITION_PUBLIC = "https://c.org/FbygvSCTF2";
 const PETITION_URL =
-  "https://www.change.org/p/reinstate-darren-mullis-as-principal-at-holy-rosary-catholic-school";
-const SLUG = "reinstate-darren-mullis-as-principal-at-holy-rosary-catholic-school";
+  "https://www.change.org/p/tell-mayor-smyth-and-the-city-of-norwalk-to-invest-4-million-in-children-s-mental-health";
+const SLUG = "tell-mayor-smyth-and-the-city-of-norwalk-to-invest-4-million-in-children-s-mental-health";
 const BLOB_KEY = "snapshot";
 const STORE_NAME = "changeorg-feed";
 const TTL_MS = 15 * 60 * 1000;
@@ -15,7 +17,7 @@ let memoryCache = null;
 async function fetchFromChangeOrg() {
   const res = await fetch(PETITION_URL, {
     headers: {
-      "User-Agent": "HolyRosaryFightsBack/1.0 (+https://holyrosaryfightsbacktn.com)",
+      "User-Agent": "Mozilla/5.0 (compatible; NorwalkTakesAction/1.0)",
       Accept: "text/html,application/xhtml+xml",
     },
     redirect: "follow",
@@ -70,7 +72,7 @@ async function fetchFromChangeOrg() {
     signers,
     slug: SLUG,
     source: "change.org",
-    petition: "https://c.org/2LMccZY9dk",
+    petition: PETITION_PUBLIC,
     fetchedAt: new Date().toISOString(),
     refreshMinutes: 15,
   };

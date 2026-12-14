@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rams Fight Back — Press Release — 20,000 signatures</title>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      font-style: normal;
+      font-weight: 600;
+      src: url("fonts/montserrat-600.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Montserrat";
+      font-style: normal;
+      font-weight: 700;
+      src: url("fonts/montserrat-700.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Montserrat";
+      font-style: normal;
+      font-weight: 800;
+      src: url("fonts/montserrat-800.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Montserrat";
+      font-style: normal;
+      font-weight: 900;
+      src: url("fonts/montserrat-900.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Pacifico";
+      font-style: normal;
+      font-weight: 400;
+      src: url("fonts/pacifico.ttf") format("truetype");
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    body {
+      background: #c5c9d4;
+      font-family: "Montserrat", Arial, Helvetica, sans-serif;
+      color: #151210;
+    }
+
+    .sheet {
+      width: 8.5in;
+      min-height: 11in;
+      max-width: 100%;
+      margin: 18px auto;
+      background: #fff;
+      border: 1px solid #002269;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mast {
+      background: #002269;
+      color: #fff;
+      padding: 0.17in 0.38in;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 5px solid #ffc72a;
+      flex-shrink: 0;
+    }
+
+    .mast-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .mast-brand img {
+      width: 0.7in;
+      height: auto;
+      display: block;
+    }
+
+    .mast-text .name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #ffc72a;
+      line-height: 1;
+    }
+
+    .mast-text .tag {
+      margin: 4px 0 0;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .mast-where {
+      margin: 0;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    .body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 0.22in 0.38in 0.24in;
+    }
+
+    .story {
+      flex: 0 1 auto;
+    }
+
+    .bottom {
+      margin-top: 0.1in;
+      flex-shrink: 0;
+    }
+
+    .meta {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.22in;
+      margin-bottom: 0.14in;
+    }
+
+    .meta-left .kicker {
+      display: inline-block;
+      margin: 0 0 0.08in;
+      padding: 0.06in 0.1in;
+      background: #002269;
+      color: #ffc72a;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+
+    .meta-left .date {
+      margin: 0;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .contact {
+      margin: 0;
+      flex: 1;
+      max-width: 58%;
+      font-size: 8.75px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: right;
+    }
+
+    .contact a,
+    a {
+      color: #002269;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    .rule {
+      border: 0;
+      border-top: 2px solid #dce1ec;
+      margin: 0 0 0.14in;
+    }
+
+    h1 {
+      margin: 0 0 0.09in;
+      font-size: 17px;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.12;
+      text-transform: uppercase;
+      color: #002269;
+    }
+
+    .subhead {
+      margin: 0 0 0.11in;
+      font-size: 9.75px;
+      font-weight: 700;
+      color: #5a5348;
+      line-height: 1.32;
+    }
+
+    p {
+      margin: 0 0 0.09in;
+      font-size: 10.25px;
+      font-weight: 600;
+      line-height: 1.43;
+    }
+
+    blockquote {
+      margin: 0.1in 0;
+      padding: 0.085in 0.11in;
+      border-left: 4px solid #ffc72a;
+      background: #f7f8fc;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 10px;
+      line-height: 1.4;
+      color: #002269;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .footer {
+      margin-top: 0.1in;
+      padding-top: 0.08in;
+      border-top: 1px solid #dce1ec;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .footer h2 {
+      margin: 0 0 0.06in;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #002269;
+    }
+
+    .footer p {
+      margin: 0;
+      font-size: 8.75px;
+      line-height: 1.4;
+      color: #5a5348;
+    }
+
+    .signoff {
+      margin: 0.08in 0 0;
+      font-size: 8.5px;
+      line-height: 1.35;
+      color: #002269;
+    }
+
+    .signoff strong {
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .rfb-signature {
+      display: flex;
+      align-items: center;
+      gap: 0.14in;
+      margin-top: 0;
+      padding: 0.11in 0.13in;
+      border-top: 2px solid #ffc72a;
+      border-left: 4px solid #002269;
+      background: #f7f8fc;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .rfb-signature img {
+      width: 0.58in;
+      height: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .rfb-signature-ram {
+      margin: 0;
+      font-size: 9.5px;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #002269;
+    }
+
+    .rfb-signature-ram .script {
+      display: inline-block;
+      margin-left: 0.04in;
+      padding: 0.03in 0.08in 0.05in;
+      background: #ffc72a;
+      color: #002269;
+      transform: rotate(-3deg);
+      font-family: "Pacifico", cursive;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 11px;
+      border-radius: 3px;
+      text-transform: none;
+      vertical-align: middle;
+    }
+
+    .rfb-signature-name {
+      margin: 0.05in 0 0;
+      font-size: 10px;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #002269;
+    }
+
+    .rfb-signature-contact {
+      margin: 0.05in 0 0;
+      font-size: 8.75px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #151210;
+    }
+
+    .rfb-signature-contact a {
+      color: #002269;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    h1, .subhead, .kicker {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 0;
+      }
+      html, body {
+        background: #fff;
+        height: auto;
+      }
+      .sheet {
+        width: 8.5in;
+        min-height: 11in;
+        margin: 0;
+        border: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="sheet">
+    <header class="mast">
+      <div class="mast-brand">
+        <img src="../img/ram-fight-back-logo-sm.png" width="82" height="60" alt="Rams Fight Back" />
+        <div class="mast-text">
+          <p class="name">Rams Fight Back</p>
+          <p class="tag">Press release</p>
+        </div>
+      </div>
+      <p class="mast-where">holyrosaryfightsbacktn.com<br />Memphis, Tennessee</p>
+    </header>
+
+    <div class="body">
+      <div class="meta">
+        <div class="meta-left">
+          <p class="kicker">For immediate release</p>
+          <p class="date"><strong>August 25, 2026</strong></p>
+        </div>
+        <p class="contact">
+          <strong>Contact:</strong> Rams Fight Back ·
+          <a href="mailto:hello@holyrosaryfightsbacktn.com">hello@holyrosaryfightsbacktn.com</a> ·
+          <a href="https://holyrosaryfightsbacktn.com">holyrosaryfightsbacktn.com</a><br />
+          Interview available upon request
+        </p>
+      </div>
+
+      <hr class="rule" />
+
+      <div class="story">
+      <h1>20,000 sign Change.org petition to reinstate Holy Rosary principal Darren Mullis</h1>
+      <p class="subhead">Families protested Aug. 21 after departure letter offered no public explanation; Mullis has not spoken publicly</p>
+
+      <p><strong>MEMPHIS, Tenn.</strong> — A Change.org petition calling for the reinstatement of Darren Mullis as principal of Holy Rosary Catholic School in East Memphis surpassed 20,000 signatures on August 25, 2026 — five days after it launched — according to organizers with Rams Fight Back, an independent community campaign.</p>
+
+      <p>Mullis has led Holy Rosary as principal since 2003. A lifelong Ram — student through eighth grade and a graduate of Christian Brothers High School — he returned to the parish school as a teacher and administrator before his appointment as principal. His family has been part of the Holy Rosary parish and school community for decades.</p>
+
+      <p>On August 19, families received a letter stating Mullis “will be departing from Holy Rosary School as our principal” and wishing him well, without a public explanation for the decision. Parents shared the letter on social media. Local news outlets, including the Commercial Appeal, reported that the letter did not use the word “dismissal,” though many families have described the move that way.</p>
+
+      <p>Two days later, on August 21, families gathered outside the Catholic Diocese of Memphis to protest the abrupt exit. WREG and other local outlets covered the demonstration. Holy Rosary Parish and Catholic Schools of Memphis issued a joint statement calling Mullis’s departure a “confidential personnel matter that we are not able to discuss.” Rhiannon Thomas, a first-grade teacher at Holy Rosary, was named interim principal for the remainder of the school year. Mullis has not issued a public statement.</p>
+
+      <p>The Change.org petition, “Reinstate Darren Mullis as principal at Holy Rosary Catholic School,” was launched August 22 by Ryan Taylor, a Holy Rosary alum who helped form Rams Fight Back with a small group of organizers, the day after the diocese protest. Signers include parents, alumni, teachers, and parishioners from Memphis and beyond.</p>
+
+      <blockquote>
+        “Twenty thousand names is not a fringe reaction,” said an anonymous Ram alum organizing with Rams Fight Back, who asked not to be named. “These are people who know this school — families who trusted Darren Mullis with their children, alumni who came back because of what he built, and parishioners who watched him serve this community for more than two decades. They are asking for honesty and for their principal back.”
+      </blockquote>
+
+      <p>Rams Fight Back operates independently of Holy Rosary Catholic School, Holy Rosary Parish, and the Catholic Diocese of Memphis. The campaign site — <a href="https://holyrosaryfightsbacktn.com">holyrosaryfightsbacktn.com</a> — provides petition tools, printable materials, and contact information for decision makers, including parish and diocesan leadership.</p>
+
+      <p>The petition remains open at <a href="https://c.org/2LMccZY9dk">c.org/2LMccZY9dk</a>. Organizers said reaching 20,000 signatures triggers outreach to everyone on the campaign’s mobilization list to plan a community gathering within 30 days.</p>
+      </div>
+
+      <div class="bottom">
+      <div class="rfb-signature">
+        <img src="../img/ram-fight-back-logo-sm.png" width="68" height="50" alt="Rams Fight Back" />
+        <div class="rfb-signature-copy">
+          <p class="rfb-signature-ram">We Are <span class="script">Rams!</span></p>
+          <p class="rfb-signature-name">Rams Fight Back</p>
+          <p class="rfb-signature-contact">
+            <a href="mailto:hello@holyrosaryfightsbacktn.com">hello@holyrosaryfightsbacktn.com</a>
+            · <a href="https://holyrosaryfightsbacktn.com">holyrosaryfightsbacktn.com</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <h2>About Rams Fight Back</h2>
+        <p>Community-led campaign supporting the reinstatement of Darren Mullis as principal of Holy Rosary Catholic School in Memphis. Run and paid for by a small group of Holy Rosary alumni and supporters. Not affiliated with Holy Rosary Catholic School, Holy Rosary Parish, or the Catholic Diocese of Memphis.</p>
+      </div>
+      </div>
+    </div>
+  </article>
+</body>
+</html>

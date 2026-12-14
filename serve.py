@@ -26,9 +26,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 HOST = "127.0.0.1"
 PORT = 5173
-PETITION_URL = (
+# Public share / redirect. Scrape uses long /p/ for signature counts.
+PETITION_URL = "https://c.org/FbygvSCTF2"
+PETITION_SCRAPE_URL = (
     "https://www.change.org/p/"
-    "reinstate-darren-mullis-as-principal-at-holy-rosary-catholic-school"
+    "tell-mayor-smyth-and-the-city-of-norwalk-to-invest-4-million-in-children-s-mental-health"
 )
 CACHE_PATH = ROOT / "data" / "petition-count.json"
 POLL_SECONDS = 90
@@ -37,7 +39,7 @@ UA = (
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 )
 ENV_PATH = ROOT / ".env"
-DEFAULT_VOICE = "EXAVITQu4vr4xnSDxMaL"  # Sarah — mature, reassuring, confident
+DEFAULT_VOICE = "EXAVITQu4vr4xnSDxMaL"  # Sarah
 DEFAULT_VOICE_NAME = "Sarah"
 DEFAULT_MODEL = "eleven_v3"
 OUTPUT_FORMAT = "mp3_44100_128"
@@ -47,7 +49,7 @@ _lock = threading.Lock()
 _cache: dict = {
     "total": None,
     "displayed": None,
-    "goal": 25000,
+    "goal": None,
     "updatedAt": None,
     "source": "pending",
     "error": None,
@@ -78,14 +80,14 @@ def _parse_count(html: str) -> dict | None:
             out = {
                 "total": int(m.group(1)),
                 "displayed": int(m.group(2)),
-                "goal": 25000,
+                "goal": None,
             }
         else:
             m = re.search(r'"signatureCount":\{"total":(\d+)', html)
             if not m:
                 return None
             n = int(m.group(1))
-            out = {"total": n, "displayed": n, "goal": 25000}
+            out = {"total": n, "displayed": n, "goal": None}
 
     # Momentum Change.org publishes (share totals are not public)
     daily = re.search(r'"dailySignatureCount":(\d+)', html)
@@ -99,7 +101,7 @@ def _parse_count(html: str) -> dict | None:
 
 def fetch_petition_count() -> dict:
     req = urllib.request.Request(
-        PETITION_URL,
+        PETITION_SCRAPE_URL,
         headers={"User-Agent": UA, "Accept": "text/html,application/xhtml+xml"},
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
@@ -110,11 +112,11 @@ def fetch_petition_count() -> dict:
     data = {
         "total": parsed["total"],
         "displayed": parsed.get("displayed", parsed["total"]),
-        "goal": parsed.get("goal", 25000),
+        "goal": parsed.get("goal"),
         "updatedAt": _now(),
         "source": "change.org",
         "error": None,
-        "petitionUrl": "https://c.org/2LMccZY9dk",
+        "petitionUrl": PETITION_URL,
     }
     if "daily" in parsed:
         data["daily"] = parsed["daily"]
@@ -172,11 +174,11 @@ def refresh_cache(force: bool = False) -> dict:
             _cache = {
                 "total": None,
                 "displayed": None,
-                "goal": 25000,
+                "goal": None,
                 "updatedAt": _now(),
                 "source": "error",
                 "error": str(exc),
-                "petitionUrl": "https://c.org/2LMccZY9dk",
+                "petitionUrl": PETITION_URL,
             }
             return dict(_cache)
 
@@ -253,7 +255,7 @@ def _synthesize_tts(text: str) -> tuple[bytes, int]:
                 "Accept": "audio/mpeg",
                 "Content-Type": "application/json",
                 "xi-api-key": api_key,
-                "User-Agent": "rams-fight-back-tts/1.0",
+                "User-Agent": "norwalk-fight-tts/1.0",
             },
             method="POST",
         )
@@ -430,7 +432,7 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if path in ("/ramsfightback", "/ramsfightback/", "/sign", "/sign/"):
             self.send_response(302)
-            self.send_header("Location", "https://c.org/2LMccZY9dk")
+            self.send_header("Location", PETITION_URL)
             self.end_headers()
             return
         return super().do_GET()
@@ -450,7 +452,7 @@ def main() -> None:
 
     threading.Thread(target=poll_loop, daemon=True).start()
     server = ThreadingHTTPServer((HOST, PORT), Handler)
-    print(f"Rams Fight Back local server → http://{HOST}:{PORT}/")
+    print(f"NorwalkTakesAction.org local server → http://{HOST}:{PORT}/")
     print(f"Live petition count API → http://{HOST}:{PORT}/api/petition-count")
     print(f"Listen-aloud TTS API → http://{HOST}:{PORT}/api/tts")
     if _tts_enabled():

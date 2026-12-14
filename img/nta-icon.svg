@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#0A2A38"/>
+  <!-- three ascending bars (tide rising) -->
+  <rect x="110" y="300" width="70" height="110" rx="10" fill="#FFFFFF"/>
+  <rect x="210" y="230" width="70" height="180" rx="10" fill="#FFFFFF"/>
+  <rect x="310" y="150" width="70" height="260" rx="10" fill="#FFFFFF"/>
+  <!-- coral action chevron on tallest bar -->
+  <path fill="#F2471A" d="M300 150 L345 95 L390 150 L370 150 L345 120 L320 150 Z"/>
+</svg>

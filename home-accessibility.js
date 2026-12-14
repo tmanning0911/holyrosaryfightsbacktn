@@ -1,5 +1,5 @@
 /**
- * Mission narrator (ElevenLabs via /api/tts).
+ * Petition audio (ElevenLabs via /api/tts).
  */
 (function () {
   const btn = document.getElementById("missionListen");
@@ -7,7 +7,7 @@
 
   if (!btn) return;
 
-  const GOAL_DEFAULT = 25000;
+  const GOAL_DEFAULT = 0;
   const PLAYBACK_RATE = 1;
   const PREFETCH_AHEAD = 1;
   const CHUNK_MAX = 420;
@@ -22,7 +22,7 @@
   let paused = false;
   let prefetchCache = new Map();
   let audioUnlocked = false;
-  const IDLE_LABEL = "Listen to our mission";
+  const IDLE_LABEL = "Hear the petition";
 
   function ensureAudio() {
     if (!audio) {
@@ -140,47 +140,30 @@
     const total = stats?.total ?? stats?.displayed;
     const goal = stats?.goal || GOAL_DEFAULT;
 
-    let countLine =
-      "Thousands of Rams have already signed the Change.org petition to bring him back.";
+    let countLine = "The petition is open on Change.org.";
     if (total != null && !Number.isNaN(Number(total))) {
       const n = Number(total);
-      countLine = `${speakNum(n)} people have signed the petition on Change.org`;
-      const left = Math.max(0, goal - n);
-      if (left > 0) {
-        countLine += `, working toward ${speakNum(goal)}`;
-      }
-      countLine += ".";
+      countLine = `${speakNum(n)} people have signed the petition on Change.org.`;
     }
 
     return [
-      "We Are Rams.",
-      "This is Rams Fight Back — alumni, parents, teachers, and parishioners standing with Principal Darren Mullis.",
-      "We are not the parish. We are not the diocese. We are the people who know this school.",
-      "Darren Mullis has been principal here since two thousand three — twenty-three years.",
-      "He did not come from outside. He walked these halls as a student, first grade through eighth.",
-      "Christian Brothers High School, class of eighty-six.",
-      "He came home to teach, to run youth ministry and religious education, and to lead.",
-      "A master's from Memphis Theological Seminary. The diocese Leadership Academy.",
-      "Holy Rosary serves about four hundred fifty students now, preschool through eighth grade.",
-      "Families from East Memphis and across West Tennessee.",
-      "Twelve sports. Spanish, French, and Latin. Extended day. The Learning Center and the Angel Program.",
-      "When something new was proposed, he asked a simple question: does it serve all of God's children, and follow the example of Jesus Christ?",
-      "He wrote to parents every week.",
-      "He helped start middle school youth ministry.",
-      "His wife Betty Ann and their daughters Lucy and Maddia are part of this parish.",
-      "The Mullis family has been here close to fifty years.",
-      "On August nineteenth, families got a letter saying he would be leaving as principal.",
-      "No reason was given in public.",
-      "Two days later, parents and alumni gathered outside the Catholic Diocese of Memphis.",
-      "WREG, the Commercial Appeal, and the Daily Memphian reported on it.",
+      "Norwalk Takes Action.",
+      "This is a coalition of parents, former Norwalk Public Schools students, residents, and taxpayers.",
+      "We are asking Mayor Barbara Smyth, the Common Council, and the Board of Estimate and Taxation to invest four million dollars in children's mental health.",
+      "In October 2024, nearly four thousand students in grades seven through twelve took the Norwalk Youth Survey.",
+      "Nearly one in five felt sad or hopeless for two weeks or more.",
+      "More than one in five felt anxious almost always or always.",
+      "Nearly one in ten considered suicide in the past year.",
+      "About one in three said they often feel lonely.",
+      "On December 9, 2026, Mayor Smyth announced the Mayor's Cabinet for Children, focused first on middle school mental health.",
+      "The petition asks where the money is, where the parents are, and what the plan is.",
+      "We want a Children's Mental Health and Wellness Fund of no less than four million dollars, and a recurring city commitment after that.",
+      "We want parents, caregivers, and students to have a voting seat, and we want the meetings open to the public.",
+      "We want a public town forum, a public accounting of existing funding, and a funding plan within ninety days.",
       countLine,
-      "The people signing are not strangers. They are families who trusted him with their children, and Rams who came back because of what he built.",
-      "We ask the pastor of Holy Rosary, the Bishop of Memphis, and Catholic Schools of Memphis to restore Darren Mullis as principal.",
-      "At twenty-five thousand signatures, we will reach out to plan a gathering within thirty days.",
-      "You can sign the petition, call the offices, print the flyer, or share this site with a Ram you know.",
-      "An anonymous alum has offered one million dollars toward Holy Rosary's capital campaign in Darren's honor.",
-      "This site is run and paid for by a small group of older Rams. We do not solicit donations.",
-      "We ask for your name, your call, and your share — so the pastor and the bishop hear the faithful.",
+      "Norwalk Takes Action started the petition on December 11, 2026.",
+      "You can sign it, call the mayor at 203-854-7707, print the flyer, or text it to a neighbor.",
+      "This site does not collect donations. We are not the City, and we are not the school district.",
     ].join(" ");
   }
 
